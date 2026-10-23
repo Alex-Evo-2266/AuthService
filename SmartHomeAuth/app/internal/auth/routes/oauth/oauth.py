@@ -109,7 +109,14 @@ async def refrash(data:RefreshOAuth, response:Response = Response("ok", 200), sm
 	
 		(access, refrash, user) = await refresh_token(smart_home_refrash, data.client_id)
 
-		response.set_cookie(key="smart_home_refrash", value=refrash, httponly=True)
+		response.set_cookie(
+			key="smart_home_refrash",
+			value=refrash,
+			httponly=True,
+			path="/",
+			secure=True,
+			samesite="none"
+		)
 
 		return RefreshResponse(access=access, user_id=user.id)
 	except InvalidInputException as e:
