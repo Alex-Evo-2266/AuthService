@@ -4,6 +4,7 @@ import { useClientsAPI } from "../api/clients"
 import { usePrivilege } from "alex-evo-sh-auth";
 import { EDIT_ROLE } from "../const"; // если нужен привилегия для редактирования
 import type { Client } from "../types";
+import { useTranslation } from "react-i18next";
 
 export default function ClientsPage() {
   const [clients, setClients] = useState<Client[]>([]);
@@ -11,6 +12,7 @@ export default function ClientsPage() {
   const [isModalVisible, setIsModalVisible] = useState(false);
   const [editingClient, setEditingClient] = useState<Client | null>(null); // для редактирования
   const [form] = Form.useForm();
+  const { t } = useTranslation();
 
   const valid_privilege = usePrivilege(EDIT_ROLE);
   const { getClients, addClient, updateClient, deleteClient } = useClientsAPI();
@@ -21,7 +23,7 @@ export default function ClientsPage() {
       const {data} = await getClients();
       setClients(data);
     } catch (err) {
-      message.error("Ошибка загрузки клиентов");
+      message.error(t("clientsPage.loadError"));
     } finally {
       setLoading(false);
     }
@@ -34,10 +36,10 @@ export default function ClientsPage() {
   const handleDelete = async (id: string) => {
     try {
       await deleteClient(id);
-      message.success("Клиент удалён");
+      message.success(t("clientsPage.deleted"));
       fetchClients();
     } catch {
-      message.error("Не удалось удалить клиента");
+      message.error(t("clientsPage.deleteError"));
     }
   };
 
@@ -58,10 +60,10 @@ export default function ClientsPage() {
       const values = await form.validateFields();
       if (editingClient) {
         await updateClient(editingClient.id, values);
-        message.success("Клиент обновлён");
+        message.success(t("clientsPage.updated"));
       } else {
         await addClient(values);
-        message.success("Клиент добавлен");
+        message.success(t("clientsPage.added"));
       }
       setIsModalVisible(false);
       fetchClients();
@@ -69,7 +71,7 @@ export default function ClientsPage() {
       if (err instanceof Error) {
         message.error(err.message);
       } else {
-        message.error("Не удалось сохранить клиента");
+        message.error(t("clientsPage.saveError"));
       }
     }
   };
@@ -80,23 +82,23 @@ export default function ClientsPage() {
 
   const columns = [
     { title: "ID", dataIndex: "id" },
-    { title: "Имя", dataIndex: "name" },
+    { title: t("common.name"), dataIndex: "name" },
     { title: "Redirect URI", dataIndex: "redirect_uri" },
     {
-      title: "Действия",
+      title: t("common.actions"),
       render: (_: unknown, record: Client) => (
         <Space>
           {valid_privilege && (
             <>
               <Button type="link" onClick={() => handleEdit(record)}>
-                Редактировать
+                {t("common.editLong")}
               </Button>
               <Popconfirm
-                title="Удалить клиента?"
+                title={t("clientsPage.deleteConfirm")}
                 onConfirm={() => handleDelete(record.id)}
               >
                 <Button type="link" danger>
-                  Удалить
+                  {t("common.delete")}
                 </Button>
               </Popconfirm>
             </>
@@ -110,31 +112,31 @@ export default function ClientsPage() {
     <div>
       {valid_privilege && (
         <Button onClick={handleAdd} type="primary" style={{ marginBottom: 16 }}>
-          Добавить клиента
+          {t("clientsPage.add")}
         </Button>
       )}
       <Table loading={loading} columns={columns} dataSource={clients} rowKey="id" />
 
       <Modal
-        title={editingClient ? "Редактировать клиента" : "Добавить клиента"}
+        title={editingClient ? t("clientsPage.editTitle") : t("clientsPage.addTitle")}
         visible={isModalVisible}
         onOk={handleModalOk}
         onCancel={handleModalCancel}
-        okText="Сохранить"
-        cancelText="Отмена"
+        okText={t("common.save")}
+        cancelText={t("common.cancel")}
       >
         <Form form={form} layout="vertical">
           <Form.Item
             name="name"
-            label="Имя"
-            rules={[{ required: true, message: "Введите имя клиента" }]}
+            label={t("common.name")}
+            rules={[{ required: true, message: t("clientsPage.nameRequired") }]}
           >
-            <Input placeholder="Название клиента" />
+            <Input placeholder={t("clientsPage.namePlaceholder")} />
           </Form.Item>
           <Form.Item
             name="redirect_uri"
             label="Redirect URI"
-            rules={[{ required: true, message: "Введите redirect URI" }]}
+            rules={[{ required: true, message: t("clientsPage.redirectRequired") }]}
           >
             <Input placeholder="https://example.com/callback" />
           </Form.Item>

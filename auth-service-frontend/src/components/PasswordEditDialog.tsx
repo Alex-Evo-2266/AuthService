@@ -1,6 +1,7 @@
 import { Modal, Form, Spin, message, Input } from "antd";
 import { useState } from "react";
 import { useUserAPI } from "../api/users";
+import { useTranslation } from "react-i18next";
 
 export default function PasswordEditModal(
     { open, onClose, onSuccess }:{open: boolean, onClose:()=>void, onSuccess:()=>void}
@@ -8,6 +9,7 @@ export default function PasswordEditModal(
   const [form] = Form.useForm<{old: string, new: string}>();
   const [loading, setLoading] = useState(false);
   const {changePassword} = useUserAPI()
+  const { t } = useTranslation();
 
   const handleOk = async () => {
     try {
@@ -17,39 +19,39 @@ export default function PasswordEditModal(
             old_password: values.old,
             new_password: values.new
         });
-        message.success("Пользователь обновлен");
+        message.success(t("common.userUpdated"));
         setLoading(false)
         onSuccess();
         onClose();
     } catch (err) {
-        message.error("Ошибка изменения Пользователя");
+        message.error(t("common.userUpdateError"));
     }
   };
 
   return (
     <Modal
       open={open}
-      title={`Изменить пароль`}
+      title={t("dialogs.changePasswordTitle")}
       onCancel={onClose}
       onOk={handleOk}
-      okText="Сохранить"
-      cancelText="Отмена"
+      okText={t("common.save")}
+      cancelText={t("common.cancel")}
     >
       {loading ? <Spin /> : (
         <Form form={form} layout="vertical">
           <Form.Item
             name="old"
-            label="Старый пароль"
-            rules={[{ required: true, message: "Введите старый пароль" }]}
+            label={t("dialogs.oldPassword")}
+            rules={[{ required: true, message: t("dialogs.oldPasswordRequired") }]}
           >
-            <Input placeholder="Введите старый пароль"/>
+            <Input placeholder={t("dialogs.oldPasswordRequired")}/>
           </Form.Item>
           <Form.Item
             name="new"
-            label="Новый пароль"
-            rules={[{ required: true, message: "Введите новый пароль" }]}
+            label={t("dialogs.newPassword")}
+            rules={[{ required: true, message: t("dialogs.newPasswordRequired") }]}
           >
-            <Input placeholder="Введите новый пароль"/>
+            <Input placeholder={t("dialogs.newPasswordRequired")}/>
           </Form.Item>
         </Form>
       )}

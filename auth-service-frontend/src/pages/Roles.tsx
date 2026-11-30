@@ -5,11 +5,13 @@ import type { Role } from "../types";
 import { EDIT_ROLE } from "../const";
 import RolePrivilegeModal from "../components/RolePrivilegeModal";
 import { usePrivilege } from "alex-evo-sh-auth";
+import { useTranslation } from "react-i18next";
 
 export default function Roles() {
   const [roles, setRoles] = useState<Role[]>([]);
   const [loading, setLoading] = useState(true);
   const valid_privilege = usePrivilege(EDIT_ROLE)
+  const { t } = useTranslation();
   const [isModalVisible, setIsModalVisible] = useState(false);
   const [modalEditVisible, setModalEditVisible] = useState<null | Role>(null);
   const {getRoles, deleteRole, addRole} = useRoleAPI()
@@ -21,7 +23,7 @@ export default function Roles() {
       const { data } = await getRoles();
       setRoles(data.roles);
     } catch (err) {
-      message.error("Ошибка загрузки пользователей");
+      message.error(t("users.loadError"));
     } finally {
       setLoading(false);
     }
@@ -34,10 +36,10 @@ export default function Roles() {
   const handleDelete = async (id:string) => {
     try {
       await deleteRole(id);
-      message.success("Пользователь удалён");
+      message.success(t("users.deleted"));
       fetchRoles();
     } catch {
-      message.error("Не удалось удалить");
+      message.error(t("common.deleteError"));
     }
   };
 
@@ -50,14 +52,14 @@ export default function Roles() {
       try {
         const values = await form.validateFields();
         await addRole(values); // values: { privilege: string }
-        message.success("Привилегия добавлена");
+        message.success(t("roles.privilegeAdded"));
         setIsModalVisible(false);
         fetchRoles();
       } catch (err) {
         if (err instanceof Error) {
           message.error(err.message);
         } else {
-          message.error("Не удалось добавить привилегию");
+          message.error(t("roles.privilegeAddError"));
         }
       }
     };
@@ -77,23 +79,23 @@ export default function Roles() {
 
   const columns = [
     { title: "ID", dataIndex: "id" },
-    { title: "Роль", dataIndex: "role_name" },
-    { title: "Права",
+    { title: t("roles.title"), dataIndex: "role_name" },
+    { title: t("common.privileges"),
         render: (_:unknown, record: Role) => {
             const data = record.privileges
             return(<Typography>{data.map(i=>i.privilege).join(", ")}</Typography>)
         }
     },
     {
-      title: "Действия",
+      title: t("common.actions"),
       render: (_:unknown, record: Role) => ( valid_privilege &&
         <Space>
-          <Button type="link" onClick={()=>setModalEditVisible(record)}>Изменить</Button>
+          <Button type="link" onClick={()=>setModalEditVisible(record)}>{t("common.edit")}</Button>
           <Popconfirm
-            title="Удалить пользователя?"
+            title={t("users.deleteConfirm")}
             onConfirm={() => handleDelete(record.id)}
           >
-            <Button type="link" danger>Удалить</Button>
+            <Button type="link" danger>{t("common.delete")}</Button>
           </Popconfirm>
         </Space>
       ),
@@ -105,7 +107,7 @@ export default function Roles() {
         {
             valid_privilege &&
             <Button onClick={handleAdd} type="primary" style={{ marginBottom: 16 }}>
-                Добавить роль
+                {t("roles.add")}
             </Button>
         }
         <Table
@@ -115,20 +117,20 @@ export default function Roles() {
         rowKey="id"
         />
         <Modal
-            title="Добавить новую роль"
+            title={t("roles.addTitle")}
             visible={isModalVisible}
             onOk={handleModalOk}
             onCancel={handleModalCancel}
-            okText="Сохранить"
-            cancelText="Отмена"
+            okText={t("common.save")}
+            cancelText={t("common.cancel")}
         >
             <Form form={form} layout="vertical">
             <Form.Item
                 name="role_name"
-                label="роль"
-                rules={[{ required: true, message: "Введите название роли" }]}
+                label={t("roles.roleLabel")}
+                rules={[{ required: true, message: t("roles.roleRequired") }]}
             >
-                <Input placeholder="Например: admin" />
+                <Input placeholder={t("roles.rolePlaceholder")} />
             </Form.Item>
             </Form>
         </Modal>

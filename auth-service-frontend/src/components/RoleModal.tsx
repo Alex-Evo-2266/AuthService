@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { useRoleAPI } from "../api/role";
 import type { Role, UserSchema } from "../types";
 import { useUserAPI } from "../api/users";
+import { useTranslation } from "react-i18next";
 
 export default function RoleModal(
     { open, onClose, user, onSuccess }:{open: boolean, onClose:()=>void, user:UserSchema, onSuccess:()=>void}
@@ -11,6 +12,7 @@ export default function RoleModal(
   const [roles, setRoles] = useState<Role[]>([]);
   const [loading, setLoading] = useState(false);
   const {changeRole} = useUserAPI()
+  const { t } = useTranslation();
   const {getRoles} = useRoleAPI()
 
   // загрузить все роли при открытии
@@ -20,7 +22,7 @@ export default function RoleModal(
             setLoading(true);
             getRoles()
                 .then(res => setRoles(res.data.roles))   
-                .catch(() => message.error("Ошибка загрузки ролей"))
+                .catch(() => message.error(t("dialogs.rolesLoadError")))
                 .finally(() => setLoading(false));   
         }
     }, [open, user]);
@@ -33,33 +35,33 @@ export default function RoleModal(
         id: user.id,
         role: values.role
       });
-      message.success("Пользователь обновлен");
+      message.success(t("common.userUpdated"));
       onSuccess();
       onClose();
     } catch (err) {
-      message.error("Ошибка изменения Пользователя");
+      message.error(t("common.userUpdateError"));
     }
   };
 
   return (
     <Modal
       open={open}
-      title={`Изменить роль для ${user.name || ""}`}
+      title={t("dialogs.editRoleTitle", { name: user.name || "" })}
       onCancel={onClose}
       onOk={handleOk}
-      okText="Сохранить"
-      cancelText="Отмена"
+      okText={t("common.save")}
+      cancelText={t("common.cancel")}
     >
       {loading ? <Spin /> : (
         <Form form={form} layout="vertical">
           <Form.Item
             name="role"
-            label="Роль"
-            rules={[{ required: true, message: "Выберите роль" }]}
+            label={t("common.role")}
+            rules={[{ required: true, message: t("dialogs.roleRequired") }]}
           >
             <Select
                     style={{ width: '100%' }}
-                    placeholder="выбрать роль"
+                    placeholder={t("dialogs.selectRole")}
             >
             {
                 roles.map((item, index)=>(

@@ -8,6 +8,7 @@ import { NavLink } from "react-router-dom";
 import UserModal from "../components/UserEditModal";
 import PasswordEditModal from "../components/PasswordEditDialog";
 import { useAuth, usePrivilege } from "alex-evo-sh-auth";
+import { useTranslation } from "react-i18next";
 import VirtualList from 'rc-virtual-list';
 
 const LIMIT = 10;
@@ -19,6 +20,7 @@ export default function Users() {
   const [total, setTotal] = useState(0);
 
   const {user} = useAuth()
+  const { t } = useTranslation();
   const valid_add = usePrivilege(ADD_USER)
   const valid_edit = usePrivilege(EDIT_USER)
   const valid_delete = usePrivilege(DELETE_USER)
@@ -36,7 +38,7 @@ export default function Users() {
       setTotal(data.total);
       setCurrentPage(page);
     } catch (err) {
-      message.error("Ошибка загрузки пользователей");
+      message.error(t("users.loadError"));
     } finally {
       setLoading(false);
     }
@@ -49,10 +51,10 @@ export default function Users() {
   const handleDelete = async (id:string) => {
     try {
       await deleteUser(id);
-      message.success("Пользователь удалён");
+      message.success(t("users.deleted"));
       fetchUsers(currentPage);
     } catch {
-      message.error("Не удалось удалить");
+      message.error(t("common.deleteError"));
     }
   };
 
@@ -71,28 +73,28 @@ export default function Users() {
 
   const columns = [
     { title: "ID", dataIndex: "id" },
-    { title: "Имя", dataIndex: "name" },
-    { title: "Email", dataIndex: "email" },
-    { title: "Роль", dataIndex: "role" },
+    { title: t("common.name"), dataIndex: "name" },
+    { title: t("common.email"), dataIndex: "email" },
+    { title: t("common.role"), dataIndex: "role" },
     {
-      title: "Действия",
+      title: t("common.actions"),
       render: (_:unknown, record: UserSchema) => (
         <Space>
           {(valid_edit || (user && user.userId === record.id)) &&
-            <Button type="link" onClick={()=>setEditUserModal(record)}>Изменить</Button>
+            <Button type="link" onClick={()=>setEditUserModal(record)}>{t("common.edit")}</Button>
           }
           {valid_edit_role && user && user.userId !== record.id &&
-            <Button type="link" onClick={()=>setEditRoleUserModal(record)}>Изменить роль</Button>
+            <Button type="link" onClick={()=>setEditRoleUserModal(record)}>{t("users.editRole")}</Button>
           }
           {valid_edit_role && user && user.userId === record.id &&
-            <Button type="link" onClick={()=>setEditPasswordModel(true)}>Изменить пароль</Button>
+            <Button type="link" onClick={()=>setEditPasswordModel(true)}>{t("users.editPassword")}</Button>
           }
           {valid_delete && user && user.userId !== record.id &&
             <Popconfirm
-              title="Удалить пользователя?"
+              title={t("users.deleteConfirm")}
               onConfirm={() => handleDelete(record.id)}
             >
-              <Button type="link" danger>Удалить</Button>
+              <Button type="link" danger>{t("common.delete")}</Button>
             </Popconfirm>
           }
         </Space>
@@ -105,7 +107,7 @@ export default function Users() {
       {valid_add &&
         <NavLink to={`${AUTH_SERVICE_PREFIX}/users/add`}>
           <Button type="primary" style={{ marginBottom: 16 }}>
-            Добавить пользователя
+            {t("users.addUser")}
           </Button>
         </NavLink>
       }

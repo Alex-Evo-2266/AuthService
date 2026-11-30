@@ -16,6 +16,7 @@ import EmailConfigs from "./pages/ConfigEmail";
 import AutorizePage from "./pages/Autorize";
 import { CallbackPage, PrivilegeGate, ProtectGate } from "alex-evo-sh-auth";
 import ClientsPage from "./pages/Clients";
+import SettingsPage from "./pages/Settings";
 
 const { Content } = Layout;
 
@@ -56,6 +57,10 @@ export function AppLayout() {
             <Route
               path={`${AUTH_SERVICE_PREFIX}/clients`}
               element={<ClientsPage />}
+            />
+            <Route
+              path={`${AUTH_SERVICE_PREFIX}/settings`}
+              element={<SettingsPage />}
             />
 
             {/* PRIVILEGES */}

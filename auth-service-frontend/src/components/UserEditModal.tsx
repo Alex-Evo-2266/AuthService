@@ -2,12 +2,14 @@ import { Modal, Form, message, Input } from "antd";
 import { useEffect } from "react";
 import type { UserSchema } from "../types";
 import { useUserAPI } from "../api/users";
+import { useTranslation } from "react-i18next";
 
 export default function UserModal(
     { open, onClose, user, onSuccess }:{open: boolean, onClose:()=>void, user:UserSchema, onSuccess:()=>void}
 ) {
   const [form] = Form.useForm<{name: string, email: string}>();
   const {editUser} = useUserAPI()
+  const { t } = useTranslation();
 
   // загрузить все роли при открытии
     useEffect(() => {
@@ -27,25 +29,25 @@ export default function UserModal(
         name: values.name,
         email: values.email
       });
-      message.success("Пользователь обновлен");
+      message.success(t("common.userUpdated"));
       onSuccess();
       onClose();
     } catch (err) {
-      message.error("Ошибка изменения Пользователя");
+      message.error(t("common.userUpdateError"));
     }
   };
 
   return (
     <Modal
       open={open}
-      title={`Изменить пользователя ${user.name || ""}`}
+      title={t("dialogs.editUserTitle", { name: user.name || "" })}
       onCancel={onClose}
       onOk={handleOk}
-      okText="Сохранить"
-      cancelText="Отмена"
+      okText={t("common.save")}
+      cancelText={t("common.cancel")}
     >
         <Form layout="vertical" form={form}>
-          <Form.Item name="name" label="Имя" rules={[{ required: true }]}>
+          <Form.Item name="name" label={t("common.name")} rules={[{ required: true }]}>
             <Input />
           </Form.Item>
           <Form.Item name="email" label="Email" rules={[{ type: "email" }]}>

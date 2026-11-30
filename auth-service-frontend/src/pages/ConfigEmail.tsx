@@ -3,6 +3,7 @@ import { Button, Form, Input, Modal, Space, Table, Typography, message } from "a
 import type { ConfigItem, MessageData } from "../types";
 import { useEmailConfigAPI } from "../api/emailConfig";
 import TextArea from "antd/es/input/TextArea";
+import { useTranslation } from "react-i18next";
 
 export const groupByTag = (arr: ConfigItem[]) => {
   return Object.values(
@@ -22,6 +23,7 @@ export default function EmailConfigs() {
     const [ModalEditVisible, setModalEditVisible] = useState<string | null>(null)
     const [form] = Form.useForm<{name: string, data: string}>();
     const [form2] = Form.useForm<MessageData>();
+    const { t } = useTranslation();
 
 
     const fetchPrivileges = async () => {
@@ -30,7 +32,7 @@ export default function EmailConfigs() {
             const {data} = await getEmailConfig();
             setEditedSettings(JSON.parse(JSON.stringify(data)));
         } catch (err) {
-            message.error("Ошибка загрузки пользователей");
+            message.error(t("users.loadError"));
         } finally {
             setLoading(false);
         }
@@ -87,9 +89,9 @@ export default function EmailConfigs() {
 
     const columns = [
         { title: "KEY", dataIndex: "key" },
-        { title: "тег", dataIndex: "tag" },
-        { title: "type", dataIndex: "type" },
-        { title: "значение", 
+        { title: t("emailConfig.tag"), dataIndex: "tag" },
+        { title: t("emailConfig.type"), dataIndex: "type" },
+        { title: t("emailConfig.value"), 
           render: (_:unknown, record: ConfigItem) => (
         <Space>
             {
@@ -99,16 +101,16 @@ export default function EmailConfigs() {
             }
         </Space>
       )},{
-        title: "Действие",
+        title: t("emailConfig.action"),
         render: (_:unknown, record: ConfigItem) => (
-          <Typography.Link onClick={()=>{editDialogOpen(record.key)}}>Изменить</Typography.Link>
+          <Typography.Link onClick={()=>{editDialogOpen(record.key)}}>{t("common.edit")}</Typography.Link>
         )
       }
     ];
 
   return (
     <div>
-      <Button onClick={openSendDialog} type="primary" htmlType="button" block>пробная отправка</Button>
+      <Button onClick={openSendDialog} type="primary" htmlType="button" block>{t("emailConfig.testSend")}</Button>
         <Table
             loading={loading}
             columns={columns}
@@ -116,18 +118,18 @@ export default function EmailConfigs() {
             rowKey="id"
         />
         <Modal
-        title="Изменить"
+        title={t("emailConfig.editTitle")}
         visible={ModalEditVisible !== null}
         onOk={handleModalEditConfOk}
         onCancel={handleModalEditConfCancel}
-        okText="Сохранить"
-        cancelText="Отмена"
+        okText={t("common.save")}
+        cancelText={t("common.cancel")}
       >
         <Form form={form} layout="vertical">
           <Form.Item
             name="data"
             label={ModalEditVisible}
-            rules={[{ required: true, message: "Введите значение" }]}
+            rules={[{ required: true, message: t("emailConfig.valueRequired") }]}
           >
             <Input type="email" />
           </Form.Item>
@@ -135,37 +137,37 @@ export default function EmailConfigs() {
             name="name"
             label={ModalEditVisible}
             style={{display: "none"}}
-            rules={[{ required: true, message: "Введите значение" }]}
+            rules={[{ required: true, message: t("emailConfig.valueRequired") }]}
           ></Form.Item>
         </Form>
       </Modal>
         <Modal
-        title="Отправить пробное сообщение"
+        title={t("emailConfig.sendTestTitle")}
         visible={isModalVisible}
         onOk={handleModalOk}
         onCancel={handleModalCancel}
-        okText="Сохранить"
-        cancelText="Отмена"
+        okText={t("common.save")}
+        cancelText={t("common.cancel")}
       >
         <Form form={form2} layout="vertical">
           <Form.Item
             name="email"
-            label="Email получатель"
-            rules={[{ required: true, message: "Введите email" }]}
+            label={t("emailConfig.recipientEmail")}
+            rules={[{ required: true, message: t("emailConfig.recipientEmailRequired") }]}
           >
             <Input type="email" />
           </Form.Item>
           <Form.Item
             name="subject"
-            label="subject"
-            rules={[{ required: true, message: "Введите subject" }]}
+            label={t("emailConfig.subject")}
+            rules={[{ required: true, message: t("emailConfig.subjectRequired") }]}
           >
             <Input />
           </Form.Item>
           <Form.Item
             name="message"
-            label="текст"
-            rules={[{ required: true, message: "Введите текст" }]}
+            label={t("emailConfig.text")}
+            rules={[{ required: true, message: t("emailConfig.textRequired") }]}
           >
             <TextArea />
           </Form.Item>

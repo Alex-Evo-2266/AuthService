@@ -1,10 +1,12 @@
 import { Form, Input, Button, Card, message } from "antd";
 import { useSearchParams } from "react-router-dom";
 import { api } from "../api/axios";
+import { useTranslation } from "react-i18next";
 // import { useSearchParams } from "react-router-dom";
 
 export default function AutorizePage() {
   const [searchParams] = useSearchParams()
+  const { t } = useTranslation();
 
   const clientId = searchParams.get("client_id");
   const redirectUri = searchParams.get("redirect_uri");
@@ -34,7 +36,7 @@ export default function AutorizePage() {
         `${redirectUri}?code=${data.code}&state=${state}`;
 
     } catch(e) {
-      message.error("Неверное имя или пароль");
+      message.error(t("auth.invalidCredentials"));
       console.error(e)
     }
   };
@@ -42,16 +44,16 @@ export default function AutorizePage() {
 
 
   return (
-    <Card title="Вход" style={{ maxWidth: 400, margin: "100px auto" }}>
+    <Card title={t("auth.loginTitle")} style={{ maxWidth: 400, margin: "100px auto" }}>
       <Form layout="vertical" onFinish={onFinish}>
-        <Form.Item name="name" label="Имя" rules={[{ required: true }]}>
+        <Form.Item name="name" label={t("common.name")} rules={[{ required: true }]}>
           <Input />
         </Form.Item>
-        <Form.Item name="password" label="Пароль" rules={[{ required: true }]}>
+        <Form.Item name="password" label={t("common.password")} rules={[{ required: true }]}>
           <Input.Password />
         </Form.Item>
         <Button type="primary" htmlType="submit" block>
-          Войти
+          {t("auth.loginButton")}
         </Button>
       </Form>
     </Card>

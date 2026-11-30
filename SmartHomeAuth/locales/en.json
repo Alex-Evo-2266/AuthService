@@ -1,0 +1,134 @@
+{
+  "common": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "loading": "Loading...",
+    "error": "An error occurred",
+    "delete": "Delete",
+    "edit": "Edit",
+    "editLong": "Edit",
+    "actions": "Actions",
+    "name": "Name",
+    "email": "Email",
+    "password": "Password",
+    "create": "Create",
+    "role": "Role",
+    "privileges": "Privileges",
+    "deleteError": "Failed to delete",
+    "userUpdated": "User updated",
+    "userUpdateError": "Failed to update user"
+  },
+  "navigation": {
+    "users": "Users",
+    "roles": "Roles",
+    "privileges": "Privileges",
+    "sessions": "Sessions",
+    "emailConfigs": "Email config",
+    "clients": "Clients",
+    "settings": "Settings",
+    "logout": "Log out"
+  },
+  "settings": {
+    "title": "Settings",
+    "language": {
+      "title": "Interface language",
+      "label": "Language",
+      "ru": "Русский",
+      "en": "English"
+    },
+    "saved": "Settings saved",
+    "saveError": "Failed to save settings",
+    "loadError": "Failed to load settings"
+  },
+  "users": {
+    "addUser": "Add user",
+    "loadError": "Failed to load users",
+    "deleted": "User deleted",
+    "deleteConfirm": "Delete user?",
+    "editRole": "Change role",
+    "editPassword": "Change password"
+  },
+  "addUser": {
+    "title": "Add user",
+    "added": "User added",
+    "addError": "Failed to add user"
+  },
+  "roles": {
+    "title": "Role",
+    "add": "Add role",
+    "addTitle": "Add new role",
+    "roleLabel": "role",
+    "rolePlaceholder": "For example: admin",
+    "roleRequired": "Enter the role name",
+    "privilegeAdded": "Privilege added",
+    "privilegeAddError": "Failed to add privilege"
+  },
+  "privilegesPage": {
+    "add": "Add privilege",
+    "addTitle": "Add new privilege",
+    "label": "Privilege",
+    "placeholder": "For example: admin.read",
+    "required": "Enter the privilege name",
+    "added": "Privilege added",
+    "addError": "Failed to add privilege"
+  },
+  "clientsPage": {
+    "add": "Add client",
+    "editTitle": "Edit client",
+    "addTitle": "Add client",
+    "deleteConfirm": "Delete client?",
+    "updated": "Client updated",
+    "added": "Client added",
+    "saveError": "Failed to save client",
+    "loadError": "Failed to load clients",
+    "deleted": "Client deleted",
+    "deleteError": "Failed to delete client",
+    "nameRequired": "Enter the client name",
+    "namePlaceholder": "Client name",
+    "redirectRequired": "Enter the redirect URI"
+  },
+  "emailConfig": {
+    "testSend": "test send",
+    "editTitle": "Edit",
+    "sendTestTitle": "Send test message",
+    "recipientEmail": "Recipient email",
+    "recipientEmailRequired": "Enter the email",
+    "subject": "subject",
+    "subjectRequired": "Enter the subject",
+    "text": "text",
+    "textRequired": "Enter the text",
+    "valueRequired": "Enter a value",
+    "tag": "tag",
+    "type": "type",
+    "value": "value",
+    "action": "Action"
+  },
+  "auth": {
+    "loginTitle": "Sign in",
+    "loginButton": "Sign in",
+    "invalidCredentials": "Invalid name or password"
+  },
+  "dialogs": {
+    "editUserTitle": "Edit user {{name}}",
+    "editRoleTitle": "Change role for {{name}}",
+    "editPrivilegesTitle": "Edit privileges for {{name}}",
+    "changePasswordTitle": "Change password",
+    "oldPassword": "Old password",
+    "oldPasswordRequired": "Enter the old password",
+    "newPassword": "New password",
+    "newPasswordRequired": "Enter the new password",
+    "selectRole": "select role",
+    "roleRequired": "Select a role",
+    "selectPrivileges": "Select privileges",
+    "privilegesRequired": "Select privileges",
+    "privilegesUpdated": "Privileges updated",
+    "privilegesUpdateError": "Failed to update privileges",
+    "rolesLoadError": "Failed to load roles",
+    "privilegesLoadError": "Failed to load privileges"
+  },
+  "sessions": {
+    "service": "service",
+    "date": "Date",
+    "deleteConfirm": "Delete session?"
+  }
+}

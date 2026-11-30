@@ -117,3 +117,13 @@ export interface ClientUpdate {
   name?: string | null;
   redirect_uri?: string | null;
 }
+export interface UserSettings {
+  language?: string;
+  [key: string]: string | undefined;
+}
+
+export interface SettingMeta {
+  key: string;
+  default: string;
+  allowed_values?: string[] | null;
+}

@@ -1,0 +1,134 @@
+{
+  "common": {
+    "save": "Сохранить",
+    "cancel": "Отмена",
+    "loading": "Загрузка...",
+    "error": "Произошла ошибка",
+    "delete": "Удалить",
+    "edit": "Изменить",
+    "editLong": "Редактировать",
+    "actions": "Действия",
+    "name": "Имя",
+    "email": "Email",
+    "password": "Пароль",
+    "create": "Создать",
+    "role": "Роль",
+    "privileges": "Права",
+    "deleteError": "Не удалось удалить",
+    "userUpdated": "Пользователь обновлен",
+    "userUpdateError": "Ошибка изменения Пользователя"
+  },
+  "navigation": {
+    "users": "Пользователи",
+    "roles": "Роли",
+    "privileges": "Права",
+    "sessions": "Сессии",
+    "emailConfigs": "Конфиг email",
+    "clients": "Клиенты",
+    "settings": "Настройки",
+    "logout": "Выйти"
+  },
+  "settings": {
+    "title": "Настройки",
+    "language": {
+      "title": "Язык интерфейса",
+      "label": "Язык",
+      "ru": "Русский",
+      "en": "English"
+    },
+    "saved": "Настройки сохранены",
+    "saveError": "Не удалось сохранить настройки",
+    "loadError": "Ошибка загрузки настроек"
+  },
+  "users": {
+    "addUser": "Добавить пользователя",
+    "loadError": "Ошибка загрузки пользователей",
+    "deleted": "Пользователь удалён",
+    "deleteConfirm": "Удалить пользователя?",
+    "editRole": "Изменить роль",
+    "editPassword": "Изменить пароль"
+  },
+  "addUser": {
+    "title": "Добавить пользователя",
+    "added": "Пользователь добавлен",
+    "addError": "Ошибка добавления"
+  },
+  "roles": {
+    "title": "Роль",
+    "add": "Добавить роль",
+    "addTitle": "Добавить новую роль",
+    "roleLabel": "роль",
+    "rolePlaceholder": "Например: admin",
+    "roleRequired": "Введите название роли",
+    "privilegeAdded": "Привилегия добавлена",
+    "privilegeAddError": "Не удалось добавить привилегию"
+  },
+  "privilegesPage": {
+    "add": "Добавить привелегию",
+    "addTitle": "Добавить новую привилегию",
+    "label": "Привилегия",
+    "placeholder": "Например: admin.read",
+    "required": "Введите название привилегии",
+    "added": "Привилегия добавлена",
+    "addError": "Не удалось добавить привилегию"
+  },
+  "clientsPage": {
+    "add": "Добавить клиента",
+    "editTitle": "Редактировать клиента",
+    "addTitle": "Добавить клиента",
+    "deleteConfirm": "Удалить клиента?",
+    "updated": "Клиент обновлён",
+    "added": "Клиент добавлен",
+    "saveError": "Не удалось сохранить клиента",
+    "loadError": "Ошибка загрузки клиентов",
+    "deleted": "Клиент удалён",
+    "deleteError": "Не удалось удалить клиента",
+    "nameRequired": "Введите имя клиента",
+    "namePlaceholder": "Название клиента",
+    "redirectRequired": "Введите redirect URI"
+  },
+  "emailConfig": {
+    "testSend": "пробная отправка",
+    "editTitle": "Изменить",
+    "sendTestTitle": "Отправить пробное сообщение",
+    "recipientEmail": "Email получатель",
+    "recipientEmailRequired": "Введите email",
+    "subject": "subject",
+    "subjectRequired": "Введите subject",
+    "text": "текст",
+    "textRequired": "Введите текст",
+    "valueRequired": "Введите значение",
+    "tag": "тег",
+    "type": "type",
+    "value": "значение",
+    "action": "Действие"
+  },
+  "auth": {
+    "loginTitle": "Вход",
+    "loginButton": "Войти",
+    "invalidCredentials": "Неверное имя или пароль"
+  },
+  "dialogs": {
+    "editUserTitle": "Изменить пользователя {{name}}",
+    "editRoleTitle": "Изменить роль для {{name}}",
+    "editPrivilegesTitle": "Изменить привилегии для {{name}}",
+    "changePasswordTitle": "Изменить пароль",
+    "oldPassword": "Старый пароль",
+    "oldPasswordRequired": "Введите старый пароль",
+    "newPassword": "Новый пароль",
+    "newPasswordRequired": "Введите новый пароль",
+    "selectRole": "выбрать роль",
+    "roleRequired": "Выберите роль",
+    "selectPrivileges": "Выберите права",
+    "privilegesRequired": "Выберите права",
+    "privilegesUpdated": "Привилегии обновлены",
+    "privilegesUpdateError": "Ошибка изменения привилегий",
+    "rolesLoadError": "Ошибка загрузки ролей",
+    "privilegesLoadError": "Ошибка загрузки прав"
+  },
+  "sessions": {
+    "service": "сервис",
+    "date": "Дата",
+    "deleteConfirm": "Удалить пользователя?"
+  }
+}
